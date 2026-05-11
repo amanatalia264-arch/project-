@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1',
+                        secondary: '#8b5cf6',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'typing': 'typing 3.5s steps(40, end), blink-caret .75s step-end infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        typing: {
+                            'from': { width: '0' },
+                            'to': { width: '100%' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-dark {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gradient-text-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3);
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: linear-gradient(90deg, #6366f1, #8b5cf6);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+        }
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+        }
+        .skill-bar {
+            transition: width 1.5s ease-out;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .profile-ring {
+            position: relative;
+        }
+        .profile-ring::before {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6, #ec4899);
+            z-index: -1;
+            animation: spin 4s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .typewriter h2 {
+            overflow: hidden;
+            border-right: .15em solid orange;
+            white-space: nowrap;
+            animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
+        }
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: orange; }
+        }
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        @keyframes floating {
+            0% { transform: translate(0, 0px); }
+            50% { transform: translate(0, 15px); }
+            100% { transform: translate(0, -0px); }
+        }
+    </style>
+</head>
+<body class="bg-darker text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="text-2xl font-bold gradient-text font-serif tracking-tight">
+                    Laiba
+                </a>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="nav-link text-sm font-medium hover:text-primary transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-sm font-medium hover:text-primary transition-colors">About</a>
+                    <a href="#experience" class="nav-link text-sm font-medium hover:text-primary transition-colors">Experience</a>
+                    <a href="#projects" class="nav-link text-sm font-medium hover:text-primary transition-colors">Projects</a>
+                    <a href="#contact" class="px-6 py-2.5 bg-gradient-to-r from-primary to-secondary rounded-full text-sm font-medium hover:shadow-lg hover:shadow-primary/50 transition-all transform hover:scale-105">
+                        Contact
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-dark mt-4 mx-4 rounded-2xl p-6 space-y-4">
+            <a href="#home" class="block text-center py-2 hover:text-primary transition-colors">Home</a>
+            <a href="#about" class="block text-center py-2 hover:text-primary transition-colors">About</a>
+            <a href="#experience" class="block text-center py-2 hover:text-primary transition-colors">Experience</a>
+            <a href="#projects" class="block text-center py-2 hover:text-primary transition-colors">Projects</a>
+            <a href="#contact" class="block text-center py-2 text-primary font-medium">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Effects -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+            <div class="absolute top-0 left-1/4 w-96 h-96 bg-primary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+            <div class="absolute top-0 right-1/4 w-96 h-96 bg-secondary/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
+            <div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-500/30 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-4000"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="text-center md:text-left space-y-6 reveal active">
+               <h1 class="text-2xl md:text-4xl font-bold leading-snug ">
+    <span class="text-lg md:text-2xl font-medium text-gray-300">
+        Hi, my name is
+    </span>
+    <br>
+
+    <span class="gradient-text block mt-2 text-4xl md:text-6xl">
+        LAIBA AMANAT
+    </span>
+
+    <span class="text-2xl md:text-4xl font-serif italic text-gray-400 block mt-4">
+        Front-End Developer
+    </span>
+</h1>
+     
+                
+                <div class="typewriter">
+                    <h2 class="text-xl md:text-2xl text-gray-300 font-light">I build digital experiences that matter.</h2>
+                </div>
+
+                <p class="text-gray-400 text-lg max-w-lg mx-auto md:mx-0">
+                    Crafting beautiful, functional, and user-centered digital experiences. Specialized in building exceptional web applications.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-4">
+                    <a href="#projects" class="px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full font-medium hover:shadow-lg hover:shadow-primary/50 transition-all transform hover:scale-105 text-center">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="px-8 py-4 glass rounded-full font-medium hover:bg-white/10 transition-all text-center">
+                        Get In Touch
+                    </a>
+                </div>
+
+                <div class="flex gap-6 justify-center md:justify-start pt-6 text-gray-400">
+                    <a href="#" class="hover:text-primary transition-colors transform hover:scale-110"><i class="fab fa-github text-2xl"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors transform hover:scale-110"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors transform hover:scale-110"><i class="fab fa-twitter text-2xl"></i></a>
+                    <a href="#" class="hover:text-primary transition-colors transform hover:scale-110"><i class="fab fa-dribbble text-2xl"></i></a>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#about" class="text-gray-400 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">About <span class="gradient-text">Me</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&h=600&fit=crop" 
+                             alt="Workspace" 
+                             class="rounded-2xl shadow-2xl w-full">
+                        <div class="absolute -bottom-6 -right-6 glass p-6 rounded-2xl max-w-xs hidden md:block">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center">
+                                    <i class="fas fa-award text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-lg">5+ Years</p>
+                                    <p class="text-sm text-gray-400">Experience</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 reveal">
+                    <h3Passionate and detail-oriented aspiring </h3>
+                   
+                   <p class="text-gray-400 leading-relaxed">
+          My name is Laiba, and I am a passionate and hardworking student currently pursuing a BS in Statistics from a Post Graduate College. Alongside my academic studies, I have completed training in Web Development and Front-End Development from Bano Qabil. I have developed many websites and enjoy creating modern, responsive, and user-friendly designs. I am always eager to learn new technologies, improve my skills, and turn creative ideas into real projects. My goal is to build a successful career in the tech industry and continue growing as a professional web developer.
+         
+                    
+</p><br>
+<h2 class="text-2xl font-bold mb-4">Technologies I work with :</h2>
+<p>
+HTML <br>
+CSS <br>
+Tailwind CSS <br>
+JavaScript <br>
+React <br>
+Figma <br>
+Git <br>
+</p>
+ <!-- Skills -->
+                    <div class="space-y-4 pt-4">
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium"> HTML & CSS</span>
+                                <span class="text-primary">88%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style="width: 0%" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Tailwind css</span>
+                                <span class="text-primary">77%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style="width: 0%" data-width="88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">Javascript</span>
+                                <span class="text-primary">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style="width: 0%" data-width="92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <span class="font-medium">React</span>
+                                <span class="text-primary">65%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-2">
+                                <div class="skill-bar bg-gradient-to-r from-primary to-secondary h-2 rounded-full" style="width: 0%" data-width="85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 pt-6">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+                   
+              
+
+    <!-- Experience Section -->
+    <h2>Experience</h2>
+
+
+                <!-- EXPERIENCE SECTION -->
+<section id="experience" class="relative py-24 bg-[#0b1120] overflow-hidden">
+
+    <!-- Background Glow -->
+    <div class="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 blur-3xl rounded-full"></div>
+    <div class="absolute bottom-0 right-0 w-96 h-96 bg-pink-500/10 blur-3xl rounded-full"></div>
+
+    <div class="container mx-auto px-6 relative z-10">
+
+        <!-- Heading -->
+        <div class="text-center mb-20">
+
+            <span class="inline-block px-5 py-2 rounded-full 
+                         bg-white/5 border border-white/10 
+                         text-cyan-400 text-sm tracking-[4px] uppercase">
+                Experience
+            </span>
+
+            <h2 class="text-5xl md:text-6xl font-extrabold text-white mt-6 mb-5">
+            SKILLS 
+            </h2>
+
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                Passionate about creating responsive websites,
+                modern UI designs, and interactive user experiences.
+            </p>
+        </div>
+
+        <!-- Experience Cards -->
+        <div class="grid md:grid-cols-2 gap-10 max-w-6xl mx-auto">
+
+            <!-- CARD 1 -->
+            <div class="group relative overflow-hidden 
+                        bg-white/5 border border-white/10 
+                        backdrop-blur-xl rounded-3xl p-8
+                        hover:-translate-y-3
+                        transition-all duration-500
+                        hover:border-cyan-400/40
+                        shadow-xl">
+
+                <!-- Hover Effect -->
+                <div class="absolute inset-0 opacity-0 
+                            group-hover:opacity-100 
+                            transition duration-500
+                            bg-gradient-to-r 
+                            from-cyan-500/10 
+                            to-blue-500/10">
+                </div>
+
+                <div class="relative z-10">
+
+                    <!-- Top -->
+                    <div class="flex items-center justify-between mb-6">
+
+                        <!-- Icon -->
+                        <div class="w-16 h-16 rounded-2xl 
+                                    bg-cyan-500/15 
+                                    flex items-center justify-center 
+                                    text-3xl text-cyan-400">
+                            💻
+                        </div>
+
+                        <!-- Date -->
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-cyan-500/10 
+                                     text-cyan-400 text-sm border border-cyan-500/20">
+                            2025 — Present
+                        </span>
+                    </div>
+
+                    <!-- Role -->
+                    <h3 class="text-3xl font-bold text-white mb-2">
+                        Front-End Development
+                    </h3>
+
+                    <!-- Company -->
+                    <p class="text-cyan-400 text-lg font-medium mb-5">
+                        @ Bano Qabil Sahiwal
+                    </p>
+
+                    <!-- Description -->
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        Learned modern HTML5, CSS3, and JavaScript while
+                        building responsive and interactive user interfaces.
+                    </p>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Developed real-world projects including admin dashboards,
+                        login systems, responsive layouts, and modern UI components.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-3 mt-6">
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-cyan-400">✓</span>
+                            Responsive Design
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-cyan-400">✓</span>
+                            UI Components
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-cyan-400">✓</span>
+                            Flexbox & Grid
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-cyan-400">✓</span>
+                            JavaScript Logic
+                        </div>
+
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="flex flex-wrap gap-3 mt-8">
+
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-orange-500/10 border border-orange-500/20 
+                                     text-orange-400 text-sm">
+                            HTML5
+                        </span>
+
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-blue-500/10 border border-blue-500/20 
+                                     text-blue-400 text-sm">
+                            CSS3
+                        </span>
+
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-yellow-500/10 border border-yellow-500/20 
+                                     text-yellow-400 text-sm">
+                            JavaScript
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="group relative overflow-hidden 
+                        bg-white/5 border border-white/10 
+                        backdrop-blur-xl rounded-3xl p-8
+                        hover:-translate-y-3
+                        transition-all duration-500
+                        hover:border-pink-400/40
+                        shadow-xl">
+
+                <!-- Hover Effect -->
+                <div class="absolute inset-0 opacity-0 
+                            group-hover:opacity-100 
+                            transition duration-500
+                            bg-gradient-to-r 
+                            from-pink-500/10 
+                            to-purple-500/10">
+                </div>
+
+                <div class="relative z-10">
+
+                    <!-- Top -->
+                    <div class="flex items-center justify-between mb-6">
+
+                        <!-- Icon -->
+                        <div class="w-16 h-16 rounded-2xl 
+                                    bg-pink-500/15 
+                                    flex items-center justify-center 
+                                    text-3xl text-pink-400">
+                            🌐
+                        </div>
+
+                        <!-- Date -->
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-pink-500/10 
+                                     text-pink-400 text-sm border border-pink-500/20">
+                            2025 — Present
+                        </span>
+                    </div>
+
+                    <!-- Role -->
+                    <h3 class="text-3xl font-bold text-white mb-2">
+                        Web Development
+                    </h3>
+
+                    <!-- Company -->
+                    <p class="text-gray-400 text-lg font-medium mb-5"></p>
+            @ Bano Qabil Sahiwal
+                    </p>
+
+                    <!-- Description -->
+                    <p class="text-gray-300 leading-relaxed mb-4">
+                        Built modern websites and portfolio projects using
+                        clean code practices and responsive web design.
+                    </p>
+
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Created landing pages, business websites, portfolio layouts,
+                        and interactive UI sections with animations and transitions.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-3 mt-6">
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-pink-400">✓</span>
+                            Portfolio Websites
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-pink-400">✓</span>
+                            Landing Pages
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-pink-400">✓</span>
+                            Animations
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-gray-300">
+                            <span class="text-pink-400">✓</span>
+                            Mobile Friendly
+                        </div>
+
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="flex flex-wrap gap-3 mt-8">
+
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-pink-500/10 border border-pink-500/20 
+                                     text-pink-400 text-sm">
+                            Tailwind CSS
+                        </span>
+
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-cyan-500/10 border border-cyan-500/20 
+                                     text-cyan-400 text-sm">
+                            Responsive Design
+                        </span>
+
+                        <span class="px-4 py-2 rounded-full 
+                                     bg-purple-500/10 border border-purple-500/20 
+                                     text-purple-400 text-sm">
+                            UI/UX
+                        </span>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+ <!-- Projects Section -->
+    <section id="projects" class="py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Featured <span class="gradient-text">Projects</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">A selection of my recent work, showcasing my skills in design, development, and problem-solving.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="group reveal">
+                    <div class="glass rounded-2xl overflow-hidden card-hover">
+                        <div class="relative overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop" 
+                                 alt="Project 1" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <span class="px-3 py-1 bg-primary/80 backdrop-blur-sm rounded-full text-xs font-medium">Web App</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">E-Commerce Platform</h3>
+                            <p class="text-gray-400 text-sm mb-4">A full-featured online shopping platform with real-time inventory, payment processing, and admin dashboard.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Next.js</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Stripe</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">PostgreSQL</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-primary hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="group reveal">
+                    <div class="glass rounded-2xl overflow-hidden card-hover">
+                        <div class="relative overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop" 
+                                 alt="Project 2" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <span class="px-3 py-1 bg-secondary/80 backdrop-blur-sm rounded-full text-xs font-medium">Dashboard</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Social Media Dashboard</h3>
+                            <p class="text-gray-400 text-sm mb-4">Real-time data visualization dashboard with customizable widgets and export capabilities.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">React</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">D3.js</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Firebase</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-primary hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group reveal">
+                    <div class="glass rounded-2xl overflow-hidden card-hover">
+                        <div class="relative overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop" 
+                                 alt="Project 3" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <span class="px-3 py-1 bg-pink-500/80 backdrop-blur-sm rounded-full text-xs font-medium">Mobile</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Fitness Tracker App</h3>
+                            <p class="text-gray-400 text-sm mb-4">Cross-platform mobile application for tracking workouts, nutrition, and health metrics.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">React Native</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Redux</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Node.js</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-primary hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group reveal">
+                    <div class="glass rounded-2xl overflow-hidden card-hover">
+                        <div class="relative overflow-hidden h-48">
+                                 <img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=800&h=600&fit=crop" 
+                                 alt="Project 4
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <span class="px-3 py-1 bg-primary/80 backdrop-blur-sm rounded-full text-xs font-medium">SaaS</span>
+                            </div>
+                        </div>
+                      <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6"></div>  
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Task Management System</h3>
+                            <p class="text-gray-400 text-sm mb-4">Collaborative project management tool with real-time updates, file sharing, and team chat.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Vue.js</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Socket.io</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Express</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-primary hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+<!-- Project 5 -->
+<div class="group reveal">
+    <div class="glass rounded-2xl overflow-hidden card-hover">
+        <div class="relative overflow-hidden h-48">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800&h=600&fit=crop" 
+                 alt="University of Sahiwal" 
+                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+            <div class="absolute top-4 right-4 flex gap-2">
+                <span class="px-3 py-1 bg-secondary/80 backdrop-blur-sm rounded-full text-xs font-medium">University Website</span>
+            </div>
+        </div>
+        <div class="p-6">
+            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+                University of Sahiwal
+            </h3>
+            <p class="text-gray-400 text-sm mb-4">
+                A modern and responsive university website designed for students to access academic information, admissions, departments, and campus updates easily.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-4">
+                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">HTML</span>
+                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">CSS</span>
+                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">JavaScript</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="#" class="text-primary hover:text-white transition-colors text-sm font-medium">
+                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm font-medium">
+                    <i class="fab fa-github mr-2"></i>Code
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+                        
+
+                <!-- Project 6 -->
+                <div class="group reveal">
+                    <div class="glass rounded-2xl overflow-hidden card-hover">
+                        <div class="relative overflow-hidden h-48">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&h=600&fit=crop" 
+                                 alt="Project 6" 
+                                 class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-darker to-transparent opacity-60"></div>
+                            <div class="absolute top-4 right-4 flex gap-2">
+                                <span class="px-3 py-1 bg-pink-500/80 backdrop-blur-sm rounded-full text-xs font-medium">Fintech</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 group-hover:text-primary transition-colors">Crypto Wallet</h3>
+                            <p class="text-gray-400 text-sm mb-4">Secure cryptocurrency wallet with multi-chain support and DeFi integration.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Solidity</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">Web3.js</span>
+                                <span class="px-2 py-1 bg-white/5 rounded text-xs text-gray-300">React</span>
+                            </div>
+                            <div class="flex gap-4">
+                                <a href="#" class="text-primary hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fas fa-external-link-alt mr-2"></i>Live Demo
+                                </a>
+                                <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm font-medium">
+                                    <i class="fab fa-github mr-2"></i>Code
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12 reveal">
+                <a href="#" class="inline-flex items-center px-8 py-4 glass rounded-full font-medium hover:bg-white/10 transition-all group">
+                    View All Projects
+                    <i class="fas fa-arrow-right ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-dark/50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Get In <span class="gradient-text">Touch</span></h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto rounded-full mb-6"></div>
+                <p class="text-gray-400 max-w-2xl mx-auto">Have a project in mind or want to collaborate? Feel free to reach out!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <!-- Contact Info -->
+                <div class="space-y-8 reveal">
+                    <div class="glass p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold mb-6">Contact Information</h3>
+                        <p class="text-gray-400 mb-8">Fill out the form or contact me directly using the information below.</p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium mb-1">Email</p>
+                                    <a href="mailto:amanatalia264@gmail.com" class="text-gray-400 hover:text-primary transition-colors">amanatalia264@gmail.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium mb-1">Phone</p>
+                                    <a href="tel:+923166092841" class="text-gray-400 hover:text-primary transition-colors">+92 3166092841</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium mb-1">Location</p>
+                                    <p class="text-gray-400">Pakistan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 pt-8 border-t border-white/10">
+                            <p class="font-medium mb-4">Follow Me</p>
+                            <div class="flex gap-4">
+                                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 glass rounded-full flex items-center justify-center hover:bg-primary/20 transition-colors">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <form id="contact-form" class="glass p-8 rounded-2xl space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-gray-500" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-gray-500" placeholder="Doe">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-gray-500" placeholder="john@example.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <select class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white">
+                                <option value="" class="bg-dark">Select a subject</option>
+                                <option value="project" class="bg-dark">Project Inquiry</option>
+                                <option value="collab" class="bg-dark">Collaboration</option>
+                                <option value="job" class="bg-dark">Job Opportunity</option>
+                                <option value="other" class="bg-dark">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="5" class="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl focus:outline-none focus:border-primary transition-colors text-white placeholder-gray-500 resize-none" placeholder="Tell me about your project..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-medium hover:shadow-lg hover:shadow-primary/50 transition-all transform hover:scale-[1.02] flex items-center justify-center gap-2">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-gray-400 text-sm"> <footer class="footer">
+  <p>
+    © 2026 Laiba | Built with 🤍 HTML, CSS & JavaScript
+  </p>
+
+  <p>
+    Frontend Developer | Fresher | Open to opportunities
+  </p>
+</footer></p>
+           
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 bg-gradient-to-r from-primary to-secondary rounded-full flex items-center justify-center shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 hover:scale-110 z-40">
+        <i class="fas fa-arrow-up text-white"></i>
+    </button>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-dark', 'shadow-lg');
+                navbar.classList.remove('py-4');
+                navbar.classList.add('py-2');
+            } else {
+                navbar.classList.remove('glass-dark', 'shadow-lg');
+                navbar.classList.remove('py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // Animate skill bars
+                    const skillBars = entry.target.querySelectorAll('.skill-bar');
+                    skillBars.forEach(bar => {
+                        const width = bar.getAttribute('data-width');
+                        setTimeout(() => {
+                            bar.style.width = width;
+                        }, 200);
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Back to top button
+        const backToTopBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.remove('translate-y-20', 'opacity-0');
+            } else {
+                backToTopBtn.classList.add('translate-y-20', 'opacity-0');
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success message
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalContent = btn.innerHTML;
+            
+            btn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+            btn.classList.remove('from-primary', 'to-secondary');
+            btn.classList.add('bg-green-500');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalContent;
+                btn.classList.add('from-primary', 'to-secondary');
+                btn.classList.remove('bg-green-500');
+                e.target.reset();
+            }, 3000);
+        });
+
+        // Add parallax effect to hero blobs
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.animate-blob');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 20;
+                blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
